@@ -1,0 +1,39 @@
+local RedZHub = loadstring(game:HttpGet("https://raw.githubusercontent.com/gf0803716-max/Ideiaaaaaaaa/refs/heads/main/Ideiiaaa"))()
+
+local Window = RedZHub:MakeWindow({
+    Title = "Contador de FPS",
+    SubTitle = "RedZ Hub",
+    LoadText = "Carregando...",
+    Flag = "FpsConfig"
+})
+
+local MainTab = Window:MakeTab({
+    Name = "Monitor",
+    Icon = "rbxassetid://6023426915"
+})
+
+local MainSection = MainTab:AddSection({
+    Name = "Estatísticas"
+})
+
+local FpsLabel = MainSection:AddParagraph({
+    Title = "FPS Atual",
+    Content = "Calculando..."
+})
+
+task.spawn(function()
+    local RunService = game:GetService("RunService")
+    local lastUpdate = tick()
+    local frames = 0
+    
+    RunService.RenderStepped:Connect(function()
+        frames = frames + 1
+        local now = tick()
+        if now - lastUpdate >= 1 then
+            local fps = math.floor(frames / (now - lastUpdate))
+            FpsLabel:Set("FPS Atual: " .. tostring(fps))
+            frames = 0
+            lastUpdate = now
+        end
+    end)
+end)
